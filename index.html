@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0b0b16;
+    color: white;
+}
+
+/* Navbar */
+header {
+    background: #151525;
+    padding: 20px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    color: #a855f7;
+}
+
+nav ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+nav ul a {
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+nav ul a:hover {
+    color: #a855f7;
+}
+
+.menu {
+    display: none;
+    color: white;
+    background: none;
+    border: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* Hero */
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 50px 8%;
+    gap: 30px;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin: 15px 0;
+}
+
+.hero h1 span,
+h2 span {
+    color: #a855f7;
+}
+
+.hero h2 {
+    font-size: 28px;
+}
+
+.hero p {
+    color: #aaa;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #9333ea;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #7e22ce;
+    transform: translateY(-3px);
+}
+
+.profile {
+    width: 270px;
+    height: 270px;
+    border: 5px solid #a855f7;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #201433;
+    box-shadow: 0 0 35px #9333ea;
+    color: #c084fc;
+    font-size: 18px;
+}
+
+/* Sections */
+section:not(.hero) {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.title {
+    font-size: 35px;
+    margin-bottom: 40px;
+}
+
+.title span {
+    color: #a855f7;
+}
+
+/* About */
+.about {
+    max-width: 750px;
+    margin: auto;
+    line-height: 2;
+    color: #bbb;
+}
+
+.about h3 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+/* Skills */
+.skills, .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #19192b;
+    padding: 30px 20px;
+    border-radius: 12px;
+    border: 1px solid #303047;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #a855f7;
+    box-shadow: 0 5px 20px #9333ea33;
+}
+
+.card h3 {
+    margin: 12px 0;
+}
+
+.card p {
+    color: #aaa;
+    line-height: 1.6;
+}
+
+.card a {
+    display: inline-block;
+    color: #c084fc;
+    margin-top: 15px;
+    text-decoration: none;
+}
+
+/* Contact */
+form {
+    max-width: 550px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, textarea {
+    padding: 15px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    background: #19192b;
+    color: white;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: #a855f7;
+}
+
+textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+#messageStatus {
+    margin-top: 15px;
+    color: #c084fc;
+}
+
+footer {
+    background: #151525;
+    padding: 25px;
+    text-align: center;
+    color: #aaa;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+    .menu {
+        display: block;
+    }
+
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #151525;
+        flex-direction: column;
+        align-items: center;
+        padding: 25px;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 60px 7%;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .profile {
+        width: 200px;
+        height: 200px;
+    }
+
+    section:not(.hero) {
+        padding: 60px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<header>
+<nav>
+    <h2 class="logo">Portfolio.</h2>
+
+    <button class="menu" id="menuBtn" aria-label="Toggle menu">☰</button>
+
+    <ul id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+</header>
+
+<!-- Home -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <p>WELCOME TO MY PORTFOLIO</p>
+
+        <h1>Hello, I'm <span>Your Name</span></h1>
+
+        <h2>I'm a <span id="typing">Web Developer</span></h2>
+
+        <p>
+            I am a passionate web developer who loves
+            creating modern, responsive and attractive
+            websites using HTML, CSS and JavaScript.
+        </p>
+
+        <a href="#projects" class="btn">View My Work</a>
+        <a href="#contact" class="btn">Contact Me</a>
+    </div>
+
+    <div class="profile">
+        YOUR PHOTO
+    </div>
+
+</section>
+<!-- About -->
+<section id="about">
+
+    <h2 class="title">About <span>Me</span></h2>
+
+    <div class="about">
+        <h3>Web Developer & Creative Designer</h3>
+
+        <p>
+            Hello! My name is Your Name. I am passionate
+            about technology, web development and design.
+            I enjoy creating beautiful websites and
+            learning new technologies.
+
+            My aim is to become a professional developer
+            and build useful digital experiences.
+        </p>
+    </div>
+
+</section>
+
+<!-- Skills -->
+<section id="skills">
+
+    <h2 class="title">My <span>Skills</span></h2>
+
+    <div class="skills">
+
+        <div class="card">
+            <h3>HTML5</h3>
+            <p>Web page structure</p>
+        </div>
+
+        <div class="card">
+            <h3>CSS3</h3>
+            <p>Web styling and design</p>
+        </div>
+
+        <div class="card">
+            <h3>JavaScript</h3>
+            <p>Interactive web development</p>
+        </div>
+
+        <div class="card">
+            <h3>Bootstrap</h3>
+            <p>Responsive web design</p>
+        </div>
+
+        <div class="card">
+            <h3>React</h3>
+            <p>Frontend development</p>
+        </div>
+
+        <div class="card">
+            <h3>Git & GitHub</h3>
+            <p>Version control</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+
+    <h2 class="title">My <span>Projects</span></h2>
+
+    <div class="projects">
+
+        <div class="card">
+            <h3>🌐 Portfolio Website</h3>
+            <p>A personal responsive portfolio website.</p>
+            <a href="#contact">Know More →</a>
+        </div>
+
+        <div class="card">
+            <h3>🛒 E-Commerce Website</h3>
+            <p>An online shopping website with modern design.</p>
+            <a href="#contact">Know More →</a>
+        </div>
+
+        <div class="card">
+            <h3>🧮 Calculator App</h3>
+            <p>A calculator application using JavaScript.</p>
+            <a href="#contact">Know More →</a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Contact -->
+<section id="contact">
+
+    <h2 class="title">Contact <span>Me</span></h2>
+
+    <form id="contactForm">
+
+        <input type="text" id="name"
+        placeholder="Enter Your Name" required>
+
+        <input type="email" id="email"
+        placeholder="Enter Your Email" required>
+
+        <textarea id="userMessage"
+        placeholder="Enter Your Message" required></textarea>
+
+        <button type="submit" class="btn">
+            Send Message
+        </button>
+
+    </form>
+
+    <p id="messageStatus"></p>
+
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 Your Name | All Rights Reserved</p>
+</footer>
+
+<script>
+
+// Mobile Menu
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function() {
+    navLinks.classList.toggle("active");
+    menuBtn.textContent =
+        navLinks.classList.contains("active") ? "✕" : "☰";
+});
+
+// Close menu after navigation
+document.querySelectorAll("#navLinks a").forEach(link => {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("active");
+        menuBtn.textContent = "☰";
+    });
+});
+
+// Typing Animation
+const words = [
+    "Web Developer",
+    "Frontend Developer",
+    "Designer",
+    "Programmer"
+];
+
+let index = 0;
+let char = 0;
+let deleting = false;
+
+function typeEffect() {
+    let current = words[index];
+
+    document.getElementById("typing").textContent =
+        deleting
+        ? current.substring(0, char - 1)
+        : current.substring(0, char + 1);
+
+    char += deleting ? -1 : 1;
+
+    let speed = deleting ? 60 : 120;
+
+    if (!deleting && char === current.length) {
+        deleting = true;
+        speed = 1000;
+    }
+
+    if (deleting && char === 0) {
+        deleting = false;
+        index = (index + 1) % words.length;
+        speed = 400;
+    }
+
+    setTimeout(typeEffect, speed);
+}
+
+typeEffect();
+
+// Contact Form
+document.getElementById("contactForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+
+    document.getElementById("messageStatus").textContent =
+        "Thank you " + name + "! Your message has been received.";
+
+    this.reset();
+});
+
+</script>
+
+</body>
+</html>
